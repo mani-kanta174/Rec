@@ -1,0 +1,7 @@
+numpy
+langgraph
+langchain-openai
+langchain-core
+langchain-community
+pydantic
+python-dotenv

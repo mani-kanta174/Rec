@@ -1,0 +1,83 @@
+# Database Schema Design
+
+This document outlines the proposed PostgreSQL database schema for the AI Recruiting System, designed to support multiple interview rounds per candidate.
+
+## User Review Required
+> [!IMPORTANT]
+> Please review this database schema concept. Since each candidate requires **2 Technical Interviews** and **1 HR Interview**, we must use a separate `interviews` table to handle the one-to-many relationship.
+
+## Proposed Schema
+
+### 1. `job_descriptions` Table
+Stores the core requirements and AI analysis of the job listing.
+```sql
+CREATE TABLE job_descriptions (
+    id SERIAL PRIMARY KEY,
+    title VARCHAR(255), 
+    raw_text TEXT NOT NULL, 
+    seniority VARCHAR(50), 
+    experience VARCHAR(100), 
+    location VARCHAR(100),
+    must_have_skills TEXT[], 
+    good_to_have_skills TEXT[], 
+    keywords TEXT[], 
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+```
+
+### 2. [candidates](file:///c:/Users/User/AI%20recuirting/backend/agent/nodes/ranker.py#7-70) Table
+Stores the candidate's profile, resume details, and initial AI match score.
+```sql
+CREATE TABLE candidates (
+    id SERIAL PRIMARY KEY,
+    job_id INT REFERENCES job_descriptions(id) ON DELETE CASCADE, 
+    filename VARCHAR(255) NOT NULL,
+    candidate_name VARCHAR(150),
+    candidate_email VARCHAR(150),
+    
+    -- AI Evaluation
+    match_score INT,
+    recommendation VARCHAR(50), 
+    skill_gap TEXT[], 
+    extracted_experience TEXT,
+    extracted_projects TEXT,
+    extracted_skills TEXT[],
+    
+    -- Overall Status
+    overall_status VARCHAR(50) DEFAULT 'Screening', -- e.g., 'Screening', 'Tech Round 1', 'Offer'
+    
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+```
+
+### 3. `interviews` Table (Replaces outreach_logs)
+This table supports multiple interview rounds for a single candidate. Each row represents a specific interview session.
+```sql
+CREATE TABLE interviews (
+    id SERIAL PRIMARY KEY,
+    candidate_id INT REFERENCES candidates(id) ON DELETE CASCADE, 
+    
+    -- Interview Details
+    interview_type VARCHAR(50),       -- e.g., 'Technical Round 1', 'Technical Round 2', 'HR Round'
+    round_number INT,                 -- e.g., 1, 2, 3
+    status VARCHAR(50),               -- e.g., 'Scheduled', 'Completed', 'Cancelled'
+    
+    -- Scheduling
+    meeting_link VARCHAR(500),        
+    meeting_time TIMESTAMP,           
+    
+    -- AI Grading (Populated after the interview)
+    technical_score INT,
+    communication_score INT,
+    feedback TEXT,
+    decision VARCHAR(50),             -- e.g., 'Pass', 'Reject', 'Hold'
+    
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+```
+
+## How It Works
+* When a candidate is matched, they are inserted into the [candidates](file:///c:/Users/User/AI%20recuirting/backend/agent/nodes/ranker.py#7-70) table.
+* For their first round, a new row is inserted into the `interviews` table with `interview_type = 'Technical Round 1'`.
+* Once they pass, a second row is created for `Technical Round 2`, and finally a third row for the `HR Round`. 
+* This structure allows you to track the exact date, link, and AI feedback for **every individual interview** a candidate takes!

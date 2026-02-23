@@ -1,0 +1,29 @@
+Alex Rivera
+Email: alex.rivera@example.com | Phone: (555) 123-4567
+Location: San Francisco, CA (Open to Remote)
+LinkedIn: linkedin.com/in/arivera | GitHub: github.com/arivera
+
+PROFILE
+Highly scalable Senior Backend Engineer with over 7 years of software engineering experience building distributed architectures and high-performance APIs. Proven track record of spearheading full-lifecycle development using modern Python frameworks and cloud-native infrastructure.
+
+SKILLS
+- Languages: Python, JavaScript, TypeScript, Go
+- Frameworks: FastAPI, Django, Flask, Express
+- Databases: PostgreSQL, MySQL, Redis, MongoDB
+- DevOps & Cloud: Docker, Kubernetes, AWS, CI/CD, Terraform
+- Architecture: Microservices, System Design, RESTful APIs
+
+PROFESSIONAL EXPERIENCE
+Senior Backend Engineer | Tech Innovations Inc. | Oct 2020 - Present
+- Architected and deployed microservices using Python and FastAPI, handling 1M+ daily active users.
+- Designed and optimized complex relational database schemas in PostgreSQL, reducing query latency by 40%.
+- Containerized applications using Docker and orchestrated deployments on AWS Elastic Kubernetes Service (EKS).
+- Led a team of 4 backend developers, conducting code reviews and mentoring junior engineers.
+
+Backend Developer | DataFlow Solutions | Jun 2017 - Sep 2020
+- Developed robust and scalable REST APIs using Django and Django Rest Framework (DRF).
+- Managed containerized workflows using Docker and Kubernetes to ensure seamless deployments.
+- Implemented asynchronous task queues using Celery and Redis.
+
+EDUCATION
+B.S. in Computer Science | University of California, Berkeley | 2013 - 2017
